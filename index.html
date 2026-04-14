@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新錄音 132 詳細摘要</title>
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --paper: #fffdf9;
+      --ink: #1b1713;
+      --muted: #6d6255;
+      --line: #d8cab8;
+      --accent: #8a4d2d;
+      --accent-soft: #efe0d1;
+      --shell: rgba(255,255,255,0.74);
+      --shadow: 0 22px 60px rgba(65, 41, 18, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(138, 77, 45, 0.06) 0%, transparent 18%),
+        linear-gradient(180deg, #f8f2ea 0%, #efe5d9 100%);
+      font-family: "PingFang TC", "Noto Sans TC", "Helvetica Neue", sans-serif;
+      line-height: 1.8;
+    }
+    .wrap {
+      width: min(1240px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+    }
+    .hero {
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      box-shadow: var(--shadow);
+      border-radius: 30px;
+      padding: 34px;
+      margin-bottom: 26px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Noto Serif TC", serif;
+      line-height: 1.2;
+    }
+    h1 {
+      font-size: clamp(34px, 4vw, 56px);
+      margin-bottom: 14px;
+    }
+    .intro {
+      max-width: 940px;
+      font-size: 18px;
+      color: #41382f;
+      margin: 0 0 18px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stat strong {
+      color: var(--ink);
+      margin-left: 6px;
+      font-size: 14px;
+    }
+    .takeaways {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .takeaway {
+      padding: 18px;
+      border-top: 2px solid var(--accent);
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper) 82%, transparent);
+    }
+    .takeaway-badge {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .takeaway p {
+      margin: 0;
+      font-size: 16px;
+      color: #2a241d;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 14px;
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .toc h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .toc nav {
+      display: grid;
+      gap: 10px;
+    }
+    .toc a {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: inherit;
+      text-decoration: none;
+      padding: 10px 0;
+      border-top: 1px solid rgba(216, 202, 184, 0.8);
+    }
+    .toc a:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+    .toc span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .content {
+      display: grid;
+      gap: 18px;
+    }
+    .chapter {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 26px;
+      padding: 26px;
+      scroll-margin-top: 24px;
+    }
+    .chapter-head {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .chapter-index {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .chapter h2 {
+      font-size: clamp(26px, 3vw, 38px);
+    }
+    .chapter-summary {
+      margin: 0 0 18px;
+      color: #3a3229;
+      font-size: 17px;
+    }
+    .chapter-body {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .chapter-body-text {
+      margin: 0;
+      color: #4c4136;
+      font-size: 16px;
+    }
+    .quote-box {
+      background: #f6eee4;
+      border: 1px solid rgba(138, 77, 45, 0.14);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+    .quote-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .quote-list {
+      display: grid;
+      gap: 10px;
+    }
+    .quote-item {
+      margin: 0;
+      color: #5b4a3c;
+      font-size: 15px;
+      padding-left: 14px;
+      border-left: 3px solid rgba(138, 77, 45, 0.22);
+    }
+    .analysis-box {
+      background: #f8f1e7;
+      border: 1px solid var(--line);
+      padding: 18px 18px 14px;
+    }
+    .analysis-title {
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .key-points {
+      margin: 0;
+      padding-left: 20px;
+      color: #2d261f;
+    }
+    .key-points li {
+      margin-bottom: 8px;
+    }
+    .empty-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .appendix {
+      background: var(--shell);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 202, 184, 0.92);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .appendix details {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .appendix summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--accent);
+      list-style: none;
+    }
+    .appendix summary::-webkit-details-marker { display: none; }
+    pre {
+      margin: 16px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .footer {
+      margin-top: 24px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static;
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100vw - 24px, 1240px);
+        padding-top: 16px;
+      }
+      .hero {
+        padding: 24px 18px;
+      }
+      .chapter {
+        padding: 20px;
+      }
+      .chapter-head {
+        grid-template-columns: 42px 1fr;
+      }
+      .chapter-index {
+        width: 42px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar"><div>單頁公開版</div></div>
+      <a href="#">回到索引</a>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">3 分鐘先看懂</div>
+      <h1>新錄音 132 詳細摘要</h1>
+      <p class="intro">這份對談的核心，其實是在討論一個舊公司如何往下一階段重啟：誰來接班、集團骨架怎麼搭、哪些角色該被授權、為什麼市場不能覺得公司停了，以及新平台如何讓舊組織的努力延續下去。原始逐字稿裡面有很多現場互動和重複語句，所以這一頁改用『主軸統整』的方式，先把大方向講清楚，再把同脈絡的細節整理進每一章。</p>
+      <div class="stats">
+        <div class="stat">原始行數<strong>87</strong></div>
+        <div class="stat">語意段數<strong>87</strong></div>
+        <div class="stat">高資訊片段<strong>36</strong></div>
+        <div class="stat">噪音略過<strong>3</strong></div>
+      </div>
+      <div class="takeaways">
+        
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>接班不再期待單一接班人，而是改成多人分工、集團化授權。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>未來的康樂富集團不只做直銷，還會納入醫美與其他高價值事業。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>Davy、北米等人被放在未來關鍵角色上，重點是整合資源、照顧整體，而不是只顧自己線。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>公司必須有新動作、有公告，否則市場會把『沒動作』解讀成停擺或有問題。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>新平台的排線邏輯會盡量延續原架構，但起盤前就要先決定是否加入。</p>
+        </article>
+        
+
+        <article class="takeaway">
+          <div class="takeaway-badge">重點</div>
+          <p>轉換制度包含重新註冊、PV 保留、一邊歸零重做，目的是讓團隊能重新組隊、快速做出成功見證。</p>
+        </article>
+        
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="toc">
+        <div class="eyebrow">閱讀地圖</div>
+        <h2>這份討論怎麼看</h2>
+        <p>建議先讀左側章節標題抓脈絡，再往右側看每一章的整理稿與重點。</p>
+        <nav>
+          <a href="#structure"><span>01</span>接班與集團骨架</a>
+<a href="#leadership"><span>02</span>誰適合帶隊，以及主管該長什麼樣子</a>
+<a href="#market"><span>03</span>未來市場要打哪裡：高價值客群，而不是低價分潤市場</a>
+<a href="#activation"><span>04</span>為什麼公司一定要動起來，不能讓外界覺得停擺</a>
+<a href="#line-plan"><span>05</span>新平台起盤前的排線原則</a>
+<a href="#pv-reset"><span>06</span>PV 保留、重註冊與重新組隊的細節</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        
+            <section class="chapter" id="structure">
+              <div class="chapter-head">
+                <div class="chapter-index">01</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>接班與集團骨架</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">新的想像是集團化、多角色並行：總公司／集團負責承接風險與方向，下面再分出不同事業體與不同負責人。這也是整場對談裡最重要的底層設計：未來不是靠某一個英雄，而是靠組織分工和授權運作。</p>
+<p class="chapter-body-text">董事長先否定「再找一個跟自己一樣的人」這種想法，認為下一階段只能靠多人共同承接。接班被描述成一種「有分身」的概念，意思是把原本集中在一個人身上的功能拆給不同角色。公司未來最重要的前提是先降低風險，因此上層一定要先有能承接風險的總公司或集團架構。</p>
+<p class="chapter-body-text">未來對外不想再走過於鬆散或像吃喝玩樂的形象，而是要換成更正式、更像集團的外觀與敘事。北米被提到是未來集團董事長的人選，而且董事長強調這不只是掛名，而是會真的授權給他決策。董事長先定義問題：現在這個時代，不可能再靠單一人同時想、說、做所有事。</p>
+<p class="chapter-body-text">集團董事長與實際授權者被區分開來，重點不是掛名，而是誰真正有決策權。整個集團會比舊公司更像多事業平台，而不是只剩單線直銷公司。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「可以接我嗎我的接班也是一群人有分身，因為現在的時代不可能有一個人可以像我一樣又在想又在說話，又在做沒有辦法上也太累了。」</p>
+<p class="quote-item">「學經歷也要拿得出來，未來康樂富集團的董事長，以後他就是董事長。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長先否定「再找一個跟自己一樣的人」這種想法，認為下一階段只能靠多人共同承接。</li>
+<li>接班被描述成一種「有分身」的概念，意思是把原本集中在一個人身上的功能拆給不同角色。</li>
+<li>公司未來最重要的前提是先降低風險，因此上層一定要先有能承接風險的總公司或集團架構。</li>
+<li>未來對外不想再走過於鬆散或像吃喝玩樂的形象，而是要換成更正式、更像集團的外觀與敘事。</li>
+<li>北米被提到是未來集團董事長的人選，而且董事長強調這不只是掛名，而是會真的授權給他決策。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="leadership">
+              <div class="chapter-head">
+                <div class="chapter-index">02</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>誰適合帶隊，以及主管該長什麼樣子</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">這裡談的是『新直銷公司或新平台的領導人標準』。董事長講得很現實：年紀太大、行動力弱、人和不好，都不適合。真正能帶隊的人，不只要會講課、會溝通，還要能公平、能顧全局，不能只顧自己喜歡的人。</p>
+<p class="chapter-body-text">董事長認為新直銷公司的帶隊者不能只看資歷，還要看年紀、體力與能不能長期扛節奏。人和不好、行動力不足、只會講不會動的人，都被明確排除在接班想像之外。真正能帶隊的人要能講課、能溝通、能跟不同人合作，還要有被大家信任的公平感。</p>
+<p class="chapter-body-text">董事長很在意主管不能偏心，不能只顧自己喜歡的人，或只照顧自己線上的夥伴。Davy被放在更像整合者的位置：不是只做單一部門，而是把醫美、直銷與其他資源兜起來。醫美、直銷與其他投資都會各有自己的負責人，但上面仍需要一個能把人整合起來的中心角色。</p>
+<p class="chapter-body-text">董事長把總經理或核心主管的條件拆得很細：人和、行動力、溝通、講課、親和力、公平感都要有。未來的關鍵人物不只是『會做組織』，而是『能把資源交給對的人』。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「他的時間都是跟經銷商在一起的，又要有溝通能力、講課能力，也要人緣好、行銷上有親和力。」</p>
+<p class="quote-item">「Davy在這裡，要符合我們要找的條件，講話也要夠有說服力。」</p>
+<p class="quote-item">「但是你在顧人的時候，不能只顧自己的組織，你是顧全公司的人。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長認為新直銷公司的帶隊者不能只看資歷，還要看年紀、體力與能不能長期扛節奏。</li>
+<li>人和不好、行動力不足、只會講不會動的人，都被明確排除在接班想像之外。</li>
+<li>真正能帶隊的人要能講課、能溝通、能跟不同人合作，還要有被大家信任的公平感。</li>
+<li>董事長很在意主管不能偏心，不能只顧自己喜歡的人，或只照顧自己線上的夥伴。</li>
+<li>Davy被放在更像整合者的位置：不是只做單一部門，而是把醫美、直銷與其他資源兜起來。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="market">
+              <div class="chapter-head">
+                <div class="chapter-index">03</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>未來市場要打哪裡：高價值客群，而不是低價分潤市場</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">中段很大一塊是在講未來到底要做什麼市場。董事長明確反對低價、分享電商、小額分潤、沒有品牌優勢的打法，認為這會把公司拖進紅海。相對地，真正有價值的是高資產、高單價、高信任服務市場，包含醫美、預防醫學與高端保健。未來不是拼便宜，而是拼高價值服務能力。</p>
+<p class="chapter-body-text">董事長直接把低價分潤、分享電商、小額產品分銷視為不適合公司的主戰場。他認為這些模式在台灣很難變成真正穩定的主力，因為客人不會為了幾趴分潤投入太深。相較之下，公司未來應該去談有錢人的生意，也就是高單價、高信任、高服務能力的市場。</p>
+<p class="chapter-body-text">醫美、抗老療程、血液淨化等高價療程，被拿來當未來可以承接高資產客群的代表。董事長其實是在提醒團隊：如果主力客群還是沒有支付力的人，公司很難再做出漂亮的盤。這個市場判斷也解釋了，為什麼未來的平台會同時講保健、醫美與高端療程，而不是回去做便宜產品。</p>
+<p class="chapter-body-text">談話直接否定低價分潤與泛電商模式，認為這些模式在台灣很難做出可持續主力。董事長多次強調，公司該談的是有錢人的生意，而不是一直找沒有支付力的人。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「收了當你要投資這個台北是要收掉再換整組換成其他更好的地方沒有人會講話，大家會大家會等待，這樣整個下來兩條路不做不做沒進去就算了啦。」</p>
+<p class="quote-item">「血液進化然後有一些什麼像有時候打個一個這樣打個一組的增就七八萬打個受措中去增見的東西貴的很多，有時候療程上百萬其實到最後我們這家公司會變成出去談的是有錢的還是。」</p>
+<p class="quote-item">「有錢的加入只能九千九或一萬多塊青創專案的那些人會有業績嗎，你要做是要做有錢的區塊還是做沒錢的區塊有錢的東升之前兩個制度啊一個就是去分享東升電商，像東森那種分享電商。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長直接把低價分潤、分享電商、小額產品分銷視為不適合公司的主戰場。</li>
+<li>他認為這些模式在台灣很難變成真正穩定的主力，因為客人不會為了幾趴分潤投入太深。</li>
+<li>相較之下，公司未來應該去談有錢人的生意，也就是高單價、高信任、高服務能力的市場。</li>
+<li>醫美、抗老療程、血液淨化等高價療程，被拿來當未來可以承接高資產客群的代表。</li>
+<li>董事長其實是在提醒團隊：如果主力客群還是沒有支付力的人，公司很難再做出漂亮的盤。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="activation">
+              <div class="chapter-head">
+                <div class="chapter-index">04</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>為什麼公司一定要動起來，不能讓外界覺得停擺</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">所以就算新平台還在設計，公司也必須對內、對外釋出『我們還在投資、還在往前』的訊號。這裡談到的開幕、公告、台北據點、網站與APP，本質上都是在處理市場信心。</p>
+<p class="chapter-body-text">董事長很怕外界把「公司都沒動」解讀成公司有問題或已經停掉，因此強調一定要有明確動作。台北據點如果要關或換點，不應該被包裝成退場，而要講成升級與換成更適合的配置。開幕、重新投資、對外說明，這些都不只是形式，而是用來證明公司還在往前走。</p>
+<p class="chapter-body-text">如果公司長時間沒有公告，或沒有讓核心成員知道方向，原本觀望的人就更容易流失。董事長把網站、APP、對外說法都當成同一件事：要讓市場感覺到公司正在進入下一階段。『沒有動作』本身就會變成一種負面訊號，會傷害會員與市場觀感。</p>
+<p class="chapter-body-text">公司必須把『我們還在做』用具體動作呈現出來，例如換點、開幕、公告、平台建置。這不只是公關問題，而是為了守住原組織與阻止外部競品或分流方案搶走人。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「因為他一定會跟人家說我要去做這個做這個講得很美好他就說好我要投資但，因為我們現在這個沒有公告，如果你今天是原來的康樂富的會員然後你現在聽他講一講想要當主公。」</p>
+<p class="quote-item">「開設家公司的必要性在哪，如果公司都沒動作我覺得他可以開，但是現在公司有動作了這些股東就會有點尷尬我們就不要想到你股東會覺得怎樣。」</p>
+<p class="quote-item">「他有可能是這樣的邊做邊調整沒有不可能啦我剛開始就講了這個就在設計網站設計APP了這都沒有意義的啊，又花很多心血在那裡了啊我們坐下去其實這個成功機率有6。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>董事長很怕外界把「公司都沒動」解讀成公司有問題或已經停掉，因此強調一定要有明確動作。</li>
+<li>台北據點如果要關或換點，不應該被包裝成退場，而要講成升級與換成更適合的配置。</li>
+<li>開幕、重新投資、對外說明，這些都不只是形式，而是用來證明公司還在往前走。</li>
+<li>如果公司長時間沒有公告，或沒有讓核心成員知道方向，原本觀望的人就更容易流失。</li>
+<li>董事長把網站、APP、對外說法都當成同一件事：要讓市場感覺到公司正在進入下一階段。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="line-plan">
+              <div class="chapter-head">
+                <div class="chapter-index">05</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>新平台起盤前的排線原則</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">後段逐步轉向很具體的制度設計：原本的線怎麼帶進來、哪些人要先排、誰如果不加入會發生什麼事。董事長的原則是，起盤前仍盡量按照原架構來處理，不刻意亂串線；但每個人要在這個時點做選擇，如果當下不加入，之後就只能按新規則重新進來。</p>
+<p class="chapter-body-text">起盤前的排線仍以原本架構為主，目的是讓大家覺得過去的努力沒有被洗掉。董事長不主張一開始就大亂排，也不希望先用串線方式硬做出表面漂亮的盤。每個人都要在起盤前做選擇：願意跟就先進來，不想跟就保留日後按新規則再加入。</p>
+<p class="chapter-body-text">如果有人不是不想做，只是不想跟某個上線，董事長也認為制度應該能容納這種情況。某些原本想自己另開公司的人，會因為公司現在也要動起來，而失去另開一局的正當性。不加入的人不是被懲罰，而是失去這一波起盤位置，之後要依新制度進場。</p>
+<p class="chapter-body-text">董事長也明白區分：有的人只是觀望，有的人是不想跟上線，制度要能容納這些差異。起盤前的原則還是先按原本的線來排；像昱閎這種關鍵人；就要在起盤前先排進來；也可以保留他的選擇。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「起盤前的原則還是先按原本的線來排，像昱閎這種關鍵人，就要在起盤前先排進來。」</p>
+<p class="quote-item">「因為他想要第一個他不要的原因他不想加入OK第二個是他就不想跟這個上線，不要就沒有機會了。」</p>
+<p class="quote-item">「你就選擇要或不要要那就是按照我們的線型然後去那當然你上線中間，有可能他們家會也沒關係你就跳過，往上跳這樣子原始的人往上跳。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>起盤前的排線仍以原本架構為主，目的是讓大家覺得過去的努力沒有被洗掉。</li>
+<li>董事長不主張一開始就大亂排，也不希望先用串線方式硬做出表面漂亮的盤。</li>
+<li>每個人都要在起盤前做選擇：願意跟就先進來，不想跟就保留日後按新規則再加入。</li>
+<li>如果有人不是不想做，只是不想跟某個上線，董事長也認為制度應該能容納這種情況。</li>
+<li>某些原本想自己另開公司的人，會因為公司現在也要動起來，而失去另開一局的正當性。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+
+            <section class="chapter" id="pv-reset">
+              <div class="chapter-head">
+                <div class="chapter-index">06</div>
+                <div>
+                  <div class="eyebrow">Chapter</div>
+                  <h2>PV 保留、重註冊與重新組隊的細節</h2>
+                </div>
+              </div>
+              <div class="chapter-body">
+                <p class="chapter-summary">最後最有操作性的部分，是重新註冊後的PV與兩邊組織如何處理。這裡的重點不是單純歸零，而是讓一邊保留既有成果、一邊歸零重做，並把比較有戰鬥力的人重新擺到有利的位置。董事長很明確地把這件事說成『重新組隊』，因為目標不是只求公平，而是要在短時間內重新打出成功見證。</p>
+<p class="chapter-body-text">新平台會要求重新註冊，但不是叫大家全部歸零重來，而是設計成保留一部分既有成果。一邊保留PV、一邊歸零重做，等於同時承認舊努力，也保留重新衝盤的空間。小邊與大邊的調整，不是為了技術操作，而是為了把更有戰鬥力的人放到更有利的位置。</p>
+<p class="chapter-body-text">董事長明講，重組的目的之一，就是讓團隊可以在短時間內重新打出成功見證。像七口、氣口這種完整單位，仍會被視為基本單位，不會被切得太碎。這套設計其實反映出董事長想利用「重啟」這個時機，把舊盤重新整理得更健康。</p>
+<p class="chapter-body-text">PV保留與歸零並存，是為了既承認舊成果，又創造新碰撞。重新組隊的目的，是把真正有戰鬥力的人放到能快速出成果的位置。</p>
+              </div>
+              
+            <div class="quote-box">
+              <div class="quote-title">董事長原話</div>
+              <div class="quote-list">
+                <p class="quote-item">「剛剛有講到這個看一下喔那假裝現在重新註冊過來完之後現在這個，可能左邊有保留PV，舉例保留一千萬好了然後。」</p>
+<p class="quote-item">「小邊在啊小邊人過去那業績你會我業績啦你會已經走了啦你走到還是零，對大邊的業績一樣是保留在大邊但大邊的人是可以移到小邊，因為這樣子就變成是可以重新重新組隊的概念對。」</p>
+<p class="quote-item">「不對這還好一千三就算一千五反正其實對啊那個還好其實你也永遠透過我，個還好不會有零零閃閃的那些那他問的這個比較重要你要想清楚就是你想要把反正。」</p>
+              </div>
+            </div>
+            
+              
+            <div class="analysis-box">
+              <div class="analysis-title">這一章要先抓到的重點</div>
+              <ul class="key-points">
+                <li>新平台會要求重新註冊，但不是叫大家全部歸零重來，而是設計成保留一部分既有成果。</li>
+<li>一邊保留PV、一邊歸零重做，等於同時承認舊努力，也保留重新衝盤的空間。</li>
+<li>小邊與大邊的調整，不是為了技術操作，而是為了把更有戰鬥力的人放到更有利的位置。</li>
+<li>董事長明講，重組的目的之一，就是讓團隊可以在短時間內重新打出成功見證。</li>
+<li>像七口、氣口這種完整單位，仍會被視為基本單位，不會被切得太碎。</li>
+              </ul>
+            </div>
+            
+            </section>
+            
+        <section class="appendix"><div class="eyebrow">Standalone</div><h2>閱讀說明</h2><p class="chapter-summary">這個網址只包含此份摘要內容，頁內不提供其他摘要頁導引。</p></section>
+      </section>
+    </div>
+
+    <div class="footer">單頁公開版。</div>
+  </main>
+</body>
+</html>
